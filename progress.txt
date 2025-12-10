@@ -1,0 +1,109 @@
+# BIM FPS Prototype – Progress & Quality Gates
+
+Goal:
+A web-based first-person shooter prototype using an IFC model as the map.
+Development is split into 5 steps with clear quality gates.
+
+========================================
+STEP 1 – Load IFC model into Three.js
+========================================
+
+[x] Set up project (Vite or similar) with TypeScript and Three.js.
+[x] Add basic scene (renderer, camera, lights, optional ground/grid).
+[x] Add sample IFC file into project (e.g. /public/models/sample.ifc).
+[x] Implement IFC loading (e.g. via IFC.js or similar).
+[x] Convert IFC data to Three.js meshes and add to scene.
+[x] Position and scale the model reasonably.
+
+Quality gate:
+[x] IFC model is visible in the browser with orbit camera.
+[x] No blocking errors in console.
+[x] I can explain where the IFC loader code lives and where the IFC file is stored.
+
+
+========================================
+STEP 2 – Move around the model, jump and shoot
+========================================
+
+[x] Replace orbit camera with first-person camera + pointer lock.
+[x] Implement WASD movement.
+[x] Implement jumping (Space) and gravity.
+[x] Ensure the player collides with the floor/ground (no falling through).
+[x] Add gun logic: spawn projectiles in camera direction on left click.
+[x] Add projectile lifetime and automatic despawn.
+
+Quality gate:
+[x] I can walk, look around, and jump through/around the IFC model.
+[x] Shooting creates visible projectiles that move forward and disappear after a while.
+[x] No severe jitter or camera bugs; performance acceptable.
+
+
+========================================
+STEP 3 – Populate the game with enemies
+========================================
+
+[x] Implement an Enemy class with position, speed, alive/dead state.
+[x] Create an EnemyManager to handle a list of enemies.
+[x] Define spawn points around/inside the IFC model.
+[x] Spawn enemies periodically or at start, up to a max number.
+[x] Implement simple AI: move toward the player each frame.
+[x] Implement projectile–enemy collision detection.
+[x] Destroy/remove enemies on hit.
+
+Quality gate:
+[x] Enemies appear and move toward the player.
+[x] I can shoot enemies and they disappear when hit.
+[x] System keeps spawning enemies (if desired) without exploding in number or causing huge lag.
+
+
+========================================
+STEP 4 – Enemy skins and movement improvements
+========================================
+
+[x] Replace primitive enemy shapes with low-poly character models
+    (construction workers, architects, engineers).
+[x] Add simple visual differentiation (colors, helmets).
+[x] Adjust enemy logic so they face their movement direction (look toward player).
+[x] Add slight variations in speed or behavior per enemy type.
+[x] Optional: add simple animations (walk, hit, death) if using rigged models.
+
+Quality gate:
+[x] Enemies clearly look like stylized characters, not just boxes.
+[x] Movement feels smoother and more believable (no weird spinning or jitter).
+[x] Shooting and collisions still work correctly after model swap.
+
+
+========================================
+STEP 5 – Game rules and UI
+========================================
+
+[x] Add player health (e.g. 100 HP).
+[x] Implement enemy damage when they reach or touch the player.
+[x] Implement score system (e.g. +10 per kill).
+[x] Create HUD with:
+    - Crosshair
+    - Health display
+    - Score counter
+[x] Implement Game Over state when HP reaches 0:
+    - Show final score
+    - Option to restart
+[x] Implement a simple main menu with:
+    - "Start Game"
+    - (Optional) "Instructions/Controls"
+[x] Ensure game state resets correctly on restart (HP, score, enemies).
+
+Quality gate:
+[x] I can start the game from the menu.
+[x] I can see my health and score during gameplay.
+[x] I can die, see a Game Over screen, and restart the game without reloading the page.
+[x] Core loop (start → play → game over → restart) works reliably.
+
+
+========================================
+NOTES / FUTURE IDEAS
+========================================
+
+- Add more weapons or ammo system.
+- Add different enemy behaviors (ranged, fast melee, etc.).
+- Add waves or timed survival mode.
+- Prepare for multiplayer (networking, sync, authoritative server, etc.).

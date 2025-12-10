@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIM FPS Prototype</title>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    
+    <!-- Main Menu -->
+    <div id="menu" class="overlay">
+        <h1>BIM SHOOTER</h1>
+        <p>Survive the construction site!</p>
+        <button id="start-btn">Start Game</button>
+        <div class="instructions">
+            <p>WASD to Move | Space to Jump | Mouse to Look | Click to Shoot</p>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" style="display: none;">
+        <div id="crosshair">+</div>
+        <div id="stats">
+            <div id="health">Health: 100</div>
+            <div id="score">Score: 0</div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over" class="overlay" style="display: none;">
+        <h1>GAME OVER</h1>
+        <h2 id="final-score">Final Score: 0</h2>
+        <button id="restart-btn">Try Again</button>
+    </div>
+
+    <!-- <div id="instructions"> ... removed old instructions ... </div> -->
+    
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
